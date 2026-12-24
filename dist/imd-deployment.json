@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "launchId": "a233e4b7-77a9-4d3c-a01f-a0d820127302",
+  "chainId": 1,
+  "sourceCommit": "e145493b7c3079519d397de3823834c0bf773060",
+  "attestationHash": "d467ddd0724807fc37bb9da38d857e0ea36b426f8f86b782bb67f758ff3b51f5",
+  "contracts": [],
+  "assets": [
+    {
+      "path": "assets/bgm.mp3",
+      "sha256": "48c660ac73e5a40a95559e622479d120f5024864d52a6840d336f05a5d8ba9ad"
+    },
+    {
+      "path": "assets/fonts/font-0.woff2",
+      "sha256": "e915040a27c5310623be7ae57b6e4c508e8800206dcc37abe99984510e74a66d"
+    },
+    {
+      "path": "assets/fonts/font-1.woff2",
+      "sha256": "698f9960927e7b5a0c38e5bf388cd0a6e42d855062fe70366cf5057664e39401"
+    },
+    {
+      "path": "assets/fonts/font-2.woff2",
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+    },
+    {
+      "path": "assets/fonts/font-3.woff2",
+      "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22"
+    },
+    {
+      "path": "assets/fonts/font-4.woff2",
+      "sha256": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83"
+    },
+    {
+      "path": "assets/fonts/font-5.woff2",
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+    },
+    {
+      "path": "assets/fonts/font-6.woff2",
+      "sha256": "ac5bc9033b2572bf84d39f7150c1634e37ed16e8dbee632d6d0bceac0bbf0199"
+    },
+    {
+      "path": "assets/fonts/font-7.woff2",
+      "sha256": "24fcce3b384f27da0e5c8069f96b4d10196851364b53c98e3a47346550a2f76e"
+    },
+    {
+      "path": "assets/fonts/font-8.woff2",
+      "sha256": "102c5b5d05d135df6022ae8318c796a480d2a5e08452a05ca8a7e2bc10b4bbf2"
+    },
+    {
+      "path": "assets/index-DuZK3iL0.js",
+      "sha256": "1b0d7d5def062679dc86dcf414ecc83019356d36524327d4c570263118b97d33"
+    },
+    {
+      "path": "assets/index-p1Q7m6Ny.css",
+      "sha256": "c30cfe7d9b9d3bd47efff79176435ab1d8a8bc83d1407aa55fb4c8ec1f0fa683"
+    },
+    {
+      "path": "assets/medallion.webp",
+      "sha256": "9ce7989106c9d09f3966b9766902ebfed20103950d646b0b92154cce8d9956a9"
+    },
+    {
+      "path": "font-licenses.txt",
+      "sha256": "db09334bfec16b14ee63072f8e9428251d6dd45d58ab23c039427a9ffd848183"
+    },
+    {
+      "path": "fonts.css",
+      "sha256": "b48bb070155bfd98c41dccdbcf72f6b37ca879bc086baee123d886fe8088380a"
+    },
+    {
+      "path": "game.html",
+      "sha256": "825bc7d444249f1e6805a4a5727dd5dd8a66699d2342c9083b9786ac70cba8ce"
+    },
+    {
+      "path": "index.html",
+      "sha256": "2493a7d2e3d47dcfe8faf206edfc791a406f17197e1e3b97ac539de7240ae511"
+    }
+  ],
+  "network": {
+    "chainId": 1,
+    "name": "Ethereum",
+    "testnet": false,
+    "rpcUrls": [
+      "https://ethereum-rpc.publicnode.com",
+      "https://1rpc.io/eth",
+      "https://eth.drpc.org"
+    ],
+    "explorer": "https://etherscan.io",
+    "nativeCurrency": {
+      "name": "Ether",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "faucets": [],
+    "uniswapV4": {
+      "poolManager": "0x000000000004444c5dC75cB358380D2e3dE08A90",
+      "universalRouter": "0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af",
+      "quoter": "0x52F0E24D1c21C8A0cB1e5a5dD6198556BD9E1203",
+      "stateView": "0x7fFE42C4a5DEeA5b0feC41C94C136Cf115597227",
+      "positionManager": "0xbD216513d74C8cf14cf4747E6AaA6420Ff64ee9e",
+      "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3"
+    }
+  }
+}
