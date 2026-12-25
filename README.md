@@ -1,73 +1,40 @@
-# pepes armed with ai
+# Pepes Armed With AI
 
-Play it: https://pepes-armed.site.identitymd.eth.limo/
+Play it: https://do-it-for-imd.swarmderby.workers.dev/play/pepes-armed
 
-A small browser game: a pepe walks a starry stage, pees on a fridge to swap tokens,
-rolls for a jackpot, buys compute at a golden throne and climbs a pizza tower.
+A small browser game. A pepe raids a fridge for ice, pees on it to make more, and flies up a pizza tower on the ice. The tower is full of bugs. A slice
+on the way up pays 50, 250 or 1,000 $DOITFORIMD, while the prize pot of the game lasts.
 
-`prototype/` is the working game. Everything in it runs in the browser: balances, swaps,
-prices and dice rolls are simulated. `SPEC.md` describes the testnet contract version that
-shipped before the mainnet site: a Uniswap v4 hook that feeds a jackpot
-from every swap, a token, and a site that played against them.
+- The climb is skill only. There is no dice roll and no entry fee, and nobody pays to win.
+- Ice is only fuel. It is free and worth nothing outside the game.
+- The golden throne swaps imdUSD and $DOITFORIMD in the game's own Uniswap v4 pool. 0.75% of a swap fills the prize pot, 0.25% lets
+  other people play for free. A swap wins nothing. It opens when the hook is on Ethereum.
 
-## The site — `pepes-armed`
+## The code
 
-The shippable IPFS/static-hosting release is the repository-root `dist/` directory, a
-relative-base Vite export of `web/` for desktop browsers. The page is the game only: the
-prototype scene fills the browser window and nothing is rendered around it. The wallet pill in
-the scene connects an injected wallet on Ethereum mainnet and shows the real ETH, $ICE and
-$IMD it holds; the game's play balances start from those holdings and then move with play.
-Nothing is sent or signed: until the mainnet jackpot contract ships, the fridge, throne, tank
-and climb run on play balances, and the only chain traffic is the three read-only balance
-calls. `dist/imd-deployment.json` binds the site to Ethereum mainnet with no contracts.
-
-Install, validate, rebuild, and preview from `web/` (Node 22+):
+The whole game is `dist/`: one page (`index.html`) with its script, its fonts, one picture and the music. There is no build step and no dependency.
 
 ```sh
-cd web
-npm ci
-npm run typecheck
-npm test
-npm run build
-npm run check:export
-npm run preview
+cd dist && python3 -m http.server 8000    # then open http://localhost:8000
 ```
 
-Publish the already-built directory under the site name `pepes-armed` with the selected IPFS
-pinning provider, for example `ipfs add -r ../dist`. Pin the resulting CID, then configure the
-provider's `pepes-armed` site/name record to that CID. Do not rewrite paths or rebuild during
-publication: `dist/index.html` refers only to `./` relative assets and works at a gateway
-subpath.
+The game never sees a wallet. It talks to the page around it with `postMessage`:
 
-## Run the prototype
+| Message | From | Meaning |
+|---|---|---|
+| `{playToEarn: "start" \| "coin" \| "task" \| "end", n}` | game | a round starts or ends. One coin is 50 $DOITFORIMD, one task is 250 |
+| `{arcade: "hello"}` | game | asks for the state |
+| `{arcade: "swap", sell, amount}` | game | asks the arcade to offer a swap |
+| `{arcade: "state", pot, per, earning, swaps}` | arcade | the prize pot, tokens for one imdUSD, whether this player earns, whether swaps are open |
+| `{arcade: "paid", earned}` | arcade | what the last round paid |
+| `{arcade: "swapped", text}` | arcade | a swap is confirmed on Ethereum |
 
-Serve the folder over HTTP (the music is loaded from `assets/`):
+Without the arcade around it, the game plays the same, and nothing is paid. The arcade and the hook contract: https://github.com/pepegobig/do-it-for-imd
 
-```sh
-cd prototype && python3 -m http.server 8000
-# open http://localhost:8000
-```
+Arrow keys move and jump. Space strikes, aims and flies. `E` opens the throne, `C` cashes out in the tower, `M` turns the music off.
 
-Left and right arrows move and Up jumps. Space or `X` swings, pees (hold to aim, release to fire) or fires the climb jets. `T` flips the swap direction, `E` opens the golden throne (`1`-`3` buy, `Esc` closes), `C` cashes out of the climb, and `M` mutes the music.
-
-## Build the contracts
-
-The Foundry toolchain is fixed and vendored: `foundry.toml` (solc 0.8.26, cancun), `remappings.txt` and `lib/`
-(forge-std, OpenZeppelin, solmate, Uniswap v4-core) are ordinary files, so `forge build` and `forge test` work
-offline. Contracts go in `src/`, tests in `test/`; leave the toolchain files as they are.
-
-## Status
-
-- Prototype: complete, off-chain.
-- Site: interim mainnet build (game only, play balances seeded from real holdings, no on-chain
-  actions).
-- Contracts: PepeIce and JackpotHook (testnet, superseded; the mainnet PepeJackpot game is in
-  design). See [contract and deployment documentation](docs/CONTRACTS.md),
-  [security assumptions](docs/SECURITY.md), [launch manifest](launch.json) and
-  [ABI exports](docs/abi/).
-- Source publication, independent release review, attestation, admission, testnet deployment and
-  the live-contract frontend were IdentityMD service stages of the testnet release.
+The version before December 2026, with its test-network contracts, is under the tag `testnet-version`.
 
 ## License
 
-MIT, see `LICENSE`. Vendored libraries under `lib/` keep their own licenses.
+MIT, see `LICENSE`. The fonts keep their own licenses (`dist/font-licenses.txt`).
