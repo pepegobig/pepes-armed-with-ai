@@ -8,7 +8,8 @@ on the way up pays 50, 250 or 1,000 $DOITFORIMD, while the prize pot of the game
 - The climb is skill only. There is no dice roll and no entry fee, and nobody pays to win.
 - Ice is only fuel. It is free and worth nothing outside the game.
 - The golden throne swaps imdUSD and $DOITFORIMD in the game's own Uniswap v4 pool. 0.75% of a swap fills the prize pot, 0.25% lets
-  other people play for free. A swap wins nothing. It opens when the hook is on Ethereum.
+  other people play for free. A swap wins nothing. The hook
+  contract is `0xc339a529af7a65c2e4d703692d58b1899d3fa888` on Ethereum ([audit](https://api.imd.fun/jobs/d74520ed-b5a7-4a1b-bc02-270a509a558f/report.md)).
 
 ## The code
 
